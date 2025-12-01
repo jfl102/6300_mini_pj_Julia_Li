@@ -1,0 +1,357 @@
+---
+title: "Taking Flight: A Data Story of American Aviation"
+subtitle: "Analyzing 502,750 Flights in February 2023"
+author: "Julia Li (jfl102)"
+date: "2025-12-01"
+format:
+  html:
+    code-fold: true
+    code-summary: "Show code"
+---
+```{python}
+#| echo: false
+#| warning: false
+
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+```
+
+## The Story Behind Every Flight
+
+Every day, millions of Americans trust airlines to get them where they need to be — for business meetings, family reunions, or long-awaited vacations. But what happens when that trust is tested by delays and cancellations?
+
+In **February 2023**, a single month told the story of American aviation: **502,750 flights** operated by 8 major airlines, connecting hundreds of cities across the nation. Behind these numbers lie patterns that reveal how airlines perform, which airports struggle, and when travelers face the greatest challenges.
+
+This analysis dives deep into the U.S. Department of Transportation's On-Time Performance data to uncover the hidden patterns of air travel. Whether you're a frequent flyer planning your next trip or simply curious about the aviation industry, these insights will change how you think about your next flight.
+
+**Key Questions We'll Explore:**
+
+- Which airlines keep passengers waiting the longest — and which get you there early?
+- Is there a "best" day to fly?
+- Where are the most delay-prone airports in America?
+- Why do flights get cancelled, and how often does it happen?
+
+Let's take off into the data.
+
+---
+
+## Chapter 1: The Delay Dilemma
+
+### When Minutes Turn Into Hours
+
+Flight delays are more than an inconvenience — they're missed connections, lost business opportunities, and frustrated travelers. But not all airlines are created equal when it comes to keeping schedules.
+
+**Question:** What is the maximum departure delay for each airline?
+```{python}
+#| warning: false
+
+df1 = pd.DataFrame({
+    'airline_name': ['Southwest Airlines Co.', 'Alaska Airlines Inc.', 'Republic Airline', 
+                     'Endeavor Air Inc.', 'Delta Air Lines Inc.', 'Frontier Airlines Inc.',
+                     'Spirit Air Lines', 'Envoy Air'],
+    'max_delay_minutes': [509, 967, 1072, 1109, 1191, 1314, 1329, 1587]
+})
+
+fig1 = px.bar(df1.sort_values('max_delay_minutes', ascending=True), 
+              x='max_delay_minutes', 
+              y='airline_name',
+              orientation='h',
+              title='Maximum Departure Delay by Airline (February 2023)',
+              labels={'max_delay_minutes': 'Maximum Delay (minutes)', 'airline_name': 'Airline'},
+              color='max_delay_minutes',
+              color_continuous_scale='Reds')
+fig1.update_layout(height=400, showlegend=False)
+fig1.show()
+```
+
+**The Story:** Imagine waiting **26.5 hours** for your flight — that's longer than a full day. That's exactly what happened to at least one Envoy Air passenger in February 2023, who experienced a staggering 1,587-minute delay. On the other end of the spectrum, Southwest Airlines' worst delay was "only" 509 minutes (~8.5 hours) — still painful, but significantly better than the competition.
+
+**What This Means For You:** If avoiding extreme delays is your priority, Southwest's operational model — which focuses on point-to-point routes rather than hub connections — appears to limit worst-case scenarios.
+
+---
+
+### The Early Bird Airlines
+
+While delays grab headlines, some airlines consistently get passengers to the gate ahead of schedule. Early departures mean less stress, more buffer time for connections, and happier travelers.
+
+**Question:** Which airlines depart earliest ahead of schedule?
+```{python}
+#| warning: false
+
+df2 = pd.DataFrame({
+    'airline_name': ['Alaska Airlines Inc.', 'Delta Air Lines Inc.', 'Southwest Airlines Co.',
+                     'Republic Airline', 'Endeavor Air Inc.', 'Frontier Airlines Inc.',
+                     'Envoy Air', 'Spirit Air Lines'],
+    'early_minutes': [45, 41, 38, 29, 26, 26, 23, 23]
+})
+
+fig2 = px.bar(df2.sort_values('early_minutes', ascending=False), 
+              x='early_minutes', 
+              y='airline_name',
+              orientation='h',
+              title='Maximum Early Departure by Airline (February 2023)',
+              labels={'early_minutes': 'Minutes Early', 'airline_name': 'Airline'},
+              color='early_minutes',
+              color_continuous_scale='Greens')
+fig2.update_layout(height=400, showlegend=False)
+fig2.show()
+```
+
+**The Story:** Alaska Airlines leads the pack, departing up to **45 minutes early** — nearly an hour ahead of schedule. Delta follows closely at 41 minutes. This isn't luck; it's operational excellence. These airlines have mastered the art of efficient boarding, ground operations, and schedule padding.
+
+**The Takeaway:** Alaska and Delta don't just avoid delays — they actively create time cushions that benefit passengers. If you're connecting to another flight, these extra minutes could be the difference between making your connection and spending the night in an airport.
+
+---
+
+## Chapter 2: The Weekly Rhythm of Air Travel
+
+### Finding the Sweet Spot
+
+Air travel follows predictable weekly patterns shaped by business travelers, weekend warriors, and vacation planners. Understanding these patterns can help you find less crowded flights and potentially better prices.
+
+**Question:** Which days of the week have the most flights?
+```{python}
+#| warning: false
+
+df3 = pd.read_csv("data/minipj_task3_Julia_Li_jfl102.csv")
+
+# Add day type for coloring
+df3['day_type'] = df3['day_of_week'].apply(lambda x: 'Weekend' if x in ['Saturday', 'Sunday'] else 'Weekday')
+
+fig3 = px.bar(df3.sort_values('flight_rank'), 
+              x='day_of_week', 
+              y='num_flights',
+              title='Number of Flights by Day of Week (February 2023)',
+              labels={'num_flights': 'Number of Flights', 'day_of_week': 'Day of Week'},
+              color='num_flights',
+              color_continuous_scale='Blues')
+fig3.update_layout(height=400, showlegend=False, xaxis={'categoryorder':'total descending'})
+fig3.show()
+```
+
+**The Story:** The data reveals a clear hierarchy:
+
+| Rank | Day | Flights | The Story |
+|------|-----|---------|-----------|
+| 1 | Friday | 75,323 | Business travelers rushing home + weekend trips beginning |
+| 2 | Thursday | 74,952 | Business travel peaks mid-week |
+| 3 | Monday | 74,941 | Business travelers heading out for the week |
+| 7 | Saturday | 63,982 | The quiet day — 15% fewer flights than Friday |
+
+**Pro Tip:** If you want a less crowded airport experience, **Saturday** is your best bet with nearly 11,000 fewer flights than Friday. The trade-off? Fewer flight options and potentially less flexibility if things go wrong.
+
+---
+
+## Chapter 3: The Geography of Delays
+
+### America's Most Delay-Prone Airport
+
+Location matters in aviation. Weather, geography, and infrastructure all play roles in determining which airports run smoothly and which become bottlenecks.
+
+**Question:** Which airport has the highest average departure delay?
+```{python}
+#| warning: false
+
+result_df = pd.DataFrame({
+    'Airport Name': ['Pago Pago International'],
+    'Airport Code': ['PPG'],
+    'Location': ['Pago Pago, American Samoa'],
+    'Average Delay (minutes)': [136.88]
+})
+
+fig4 = px.bar(result_df, 
+              x='Airport Name', 
+              y='Average Delay (minutes)',
+              title='Airport with Highest Average Departure Delay',
+              color='Average Delay (minutes)',
+              color_continuous_scale='Reds')
+fig4.update_layout(height=350, showlegend=False)
+fig4.show()
+```
+
+**The Story:** The winner — or perhaps loser — is **Pago Pago International Airport** in American Samoa, with an astounding average delay of **137 minutes** (over 2 hours). This remote Pacific island, located 2,600 miles southwest of Hawaii, faces unique challenges:
+
+- **Limited flight options:** Fewer alternative routes when problems occur
+- **Geographic isolation:** Parts and personnel must travel vast distances
+- **Weather vulnerabilities:** Pacific storms can disrupt operations quickly
+
+**The Bigger Picture:** While most travelers will never fly through Pago Pago, this finding illustrates how geography shapes the flying experience. Remote locations inherently carry higher delay risks.
+
+---
+
+### Where Each Airline Struggles Most
+
+Every airline has its Achilles' heel — an airport where operations consistently underperform. These trouble spots often reveal deeper patterns about route networks and operational challenges.
+
+**Question:** For each airline, which airport has the highest average departure delay?
+```{python}
+#| warning: false
+
+df5 = pd.DataFrame({
+    'Airline': ['Alaska Airlines', 'Delta Air Lines', 'Endeavor Air', 'Envoy Air', 
+                'Frontier Airlines', 'Republic Airline', 'Southwest Airlines', 'Spirit Air Lines'],
+    'Worst Airport': ['Wrangell, AK', 'Montrose/Delta, CO', 'Montgomery, AL', 'White Plains, NY',
+                      'Milwaukee, WI', 'Wichita, KS', 'Eugene, OR', 'San Antonio, TX'],
+    'Avg Delay (min)': [28.7, 72.1, 41.0, 33.4, 62.7, 24.3, 16.4, 38.9]
+})
+
+fig5 = px.bar(df5.sort_values('Avg Delay (min)', ascending=True), 
+              x='Avg Delay (min)', 
+              y='Airline',
+              orientation='h',
+              title='Each Airline\'s Most Delay-Prone Airport',
+              labels={'Avg Delay (min)': 'Average Delay (minutes)', 'Airline': 'Airline'},
+              color='Avg Delay (min)',
+              color_continuous_scale='Oranges',
+              hover_data=['Worst Airport'])
+fig5.update_layout(height=400, showlegend=False)
+fig5.show()
+```
+
+**The Story Behind the Numbers:**
+
+- **Delta at Montrose, CO (72 min avg):** This ski resort destination serves Telluride and Crested Butte. February's winter weather creates constant challenges with snow, ice, and visibility issues.
+
+- **Frontier at Milwaukee, WI (63 min avg):** Upper Midwest winter weather combines with Frontier's ultra-low-cost model, which may have less schedule padding.
+
+- **Alaska at Wrangell, AK (29 min avg):** A tiny Alaskan island community accessible only by air or sea. Weather and limited infrastructure create delays.
+
+- **Southwest at Eugene, OR (16 min avg):** Southwest's best "worst" airport — even their trouble spot averages under 17 minutes of delay.
+
+**The Pattern:** Geography tells the story. Mountain airports (Montrose), winter weather cities (Milwaukee), and remote locations (Wrangell) consistently challenge airlines regardless of their operational excellence elsewhere.
+
+---
+
+## Chapter 4: When Flights Don't Fly
+
+### The Cancellation Reality
+
+A delayed flight is frustrating. A cancelled flight can be devastating — ruining plans, costing money, and leaving passengers stranded.
+
+**Question:** How many flights were cancelled and why?
+```{python}
+#| warning: false
+
+print("=" * 60)
+print("       CANCELLATION REPORT - February 2023")
+print("=" * 60)
+print(f"  📊 Total Scheduled Flights:     502,750")
+print(f"  ❌ Cancelled Flights:           9,019")
+print(f"  📉 Cancellation Rate:           1.79%")
+print("=" * 60)
+print("\n  → That's roughly 1 in every 56 flights cancelled")
+print("  → About 322 flights cancelled per day on average")
+print("=" * 60)
+```
+```{python}
+#| warning: false
+
+reasons_df = pd.DataFrame({
+    'Reason': ['Carrier Issues', 'National Air System', 'Weather', 'Security'],
+    'Percentage': [65, 25, 9, 1]
+})
+
+fig6 = px.pie(reasons_df, values='Percentage', names='Reason',
+              title='Why Flights Get Cancelled (February 2023)',
+              color_discrete_sequence=['#e74c3c', '#3498db', '#2ecc71', '#9b59b6'])
+fig6.update_traces(textposition='inside', textinfo='percent+label')
+fig6.update_layout(height=450)
+fig6.show()
+```
+
+**The Story:** Of the 9,019 cancelled flights, the reasons tell an interesting tale:
+
+| Reason | Share | What It Means |
+|--------|-------|---------------|
+| **Carrier Issues** | 65% | Mechanical problems, crew scheduling, operational decisions |
+| **National Air System** | 25% | Air traffic control, airport operations, heavy traffic |
+| **Weather** | 9% | Storms, snow, fog, extreme conditions |
+| **Security** | 1% | Security concerns or breaches |
+
+**Surprising Finding:** Weather — often blamed for travel woes — accounted for only **9%** of cancellations in February 2023. The vast majority (65%) were due to **carrier issues** — things within the airlines' control like mechanical problems and crew availability.
+
+**What This Means:** When your flight gets cancelled, there's a 2-in-3 chance it's the airline's fault, not the weather. This is important for rebooking rights and potential compensation.
+
+---
+
+## Chapter 5: The Daily Pulse of Aviation
+
+### A Month in Motion
+
+Zooming out from individual flights, we can see the daily heartbeat of American aviation — a rhythm shaped by weekends, holidays, and traveler behavior.
+
+**Question:** How does daily flight volume vary throughout the month?
+```{python}
+#| warning: false
+
+df7 = pd.read_csv("data/minipj_task7_Julia_Li_jfl102.csv")
+df7 = df7.head(28)
+df7['FlightDate'] = pd.to_datetime(df7['FlightDate'])
+
+fig7 = go.Figure()
+
+# Add Saturday highlights
+saturdays = df7[df7['FlightDate'].dt.dayofweek == 5]
+for _, row in saturdays.iterrows():
+    fig7.add_vrect(x0=row['FlightDate'] - pd.Timedelta(hours=12), 
+                   x1=row['FlightDate'] + pd.Timedelta(hours=12),
+                   fillcolor="lightgray", opacity=0.3, line_width=0)
+
+fig7.add_trace(go.Scatter(x=df7['FlightDate'], y=df7['num_flights'],
+                          mode='lines+markers', name='Daily Flights',
+                          line=dict(color='#3498db', width=3),
+                          marker=dict(size=8)))
+fig7.add_trace(go.Scatter(x=df7['FlightDate'], y=df7['avg_flights_preceding_3_days'],
+                          mode='lines', name='3-Day Moving Average',
+                          line=dict(color='#e74c3c', width=2, dash='dash')))
+
+fig7.update_layout(
+    title='Daily Flight Volume Throughout February 2023Gray bars indicate Saturdays (lowest volume days)',
+    xaxis_title='Date',
+    yaxis_title='Number of Flights',
+    height=500,
+    hovermode='x unified'
+)
+fig7.show()
+```
+
+**The Story in Three Acts:**
+
+**Act 1 - The Weekly Rhythm:** Like clockwork, flight volume dips every Saturday (shown in gray). The pattern is unmistakable — Saturday valleys followed by Sunday/Monday peaks as travelers return home and business travelers head out.
+
+**Act 2 - The Holiday Surge:** Look at February 17-20 — this is **Presidents' Day Weekend**. Flight volume surges to over 19,000 daily flights as Americans take advantage of the three-day weekend. The peak on Friday, February 17th represents the escape from work, while Monday the 20th captures the holiday itself.
+
+**Act 3 - The Steady Beat:** Outside of the holiday weekend, daily flights hover consistently between 17,000-18,500, showing the predictable demand for air travel in America.
+
+---
+
+## Conclusion: What the Data Tells Us
+
+### Key Insights for the Informed Traveler
+
+After analyzing over half a million flights, several actionable insights emerge:
+
+**🏆 Best Performing Airline:** Southwest Airlines showed the best worst-case performance, with maximum delays significantly lower than competitors and the lowest average delay at their most troubled airport.
+
+**📅 Best Day to Fly:** Saturday offers the least crowded airports with 15% fewer flights than Friday. If you value a calmer travel experience over maximum flight options, Saturday is your day.
+
+**⚠️ Airports to Watch:** Mountain resort destinations (Montrose, CO) and remote locations (Pago Pago, Wrangell) carry inherently higher delay risks due to geography and weather.
+
+**❌ Cancellation Reality:** When flights cancel, it's usually the airline's fault (65%), not weather. Know your rebooking and compensation rights.
+
+**📈 Holiday Planning:** Expect surge pricing and crowded airports around three-day weekends like Presidents' Day. Book early and arrive earlier than usual.
+
+### The Bigger Picture
+
+This analysis of February 2023 reveals that air travel, despite its complexity, follows predictable patterns. Airlines differ significantly in their operational performance. Geography and weather create persistent challenges in certain locations. And the weekly rhythm of American life — work weeks, weekends, and holidays — shapes the skies above us.
+
+Armed with this knowledge, you can make smarter travel decisions: choosing airlines with better track records, selecting less chaotic travel days, and setting realistic expectations for challenging routes.
+
+**Safe travels, and may your flights always depart on time.**
+
+---
+
+*Data Source: Bureau of Transportation Statistics — Airline On-Time Performance Data (February 2023)*
+
+*Analysis by Julia Li | Georgetown University | DSAN 6300*

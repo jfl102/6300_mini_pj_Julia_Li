@@ -1,0 +1,277 @@
+airport_name,most_frequent_reason,num_cancellations
+"Aguadilla, PR: Rafael Hernandez"
+"BQS","Carrier"
+"B",2
+"Albany, NY: Albany International"
+"ALC","Carrier"
+"B",2
+"Aspen, CO: Aspen Pitkin County Sardy Field"
+"ASF","National Air System"
+"D",4
+"Atlanta, GA: Hartsfield-Jackson Atlanta International"
+"ATM","Carrier"
+"B",40
+"Austin, TX: Austin - Bergstrom International"
+"AUW","Carrier"
+"B",17
+"Bakersfield, CA: Meadows Field"
+"BFM","Carrier"
+"B",2
+"Bangor, ME: Bangor International"
+"BGS","National Air System"
+"D",3
+"Belleville, IL: Scott AFB/MidAmerica"
+"BLZ","National Air System"
+"D",1
+"Birmingham, AL: Birmingham-Shuttlesworth International"
+"BHN","Carrier"
+"B",2
+"Bishop, CA: Bishop Airport"
+"BII","Carrier"
+"B",1
+"Bismarck/Mandan, ND: Bismarck Municipal"
+"BIV","National Air System"
+"D",1
+"Bismarck/Mandan, ND: Bismarck Municipal"
+"BIV","Carrier"
+"B",1
+"Boise, ID: Boise Air Terminal"
+"BOJ","Carrier"
+"B",5
+"Boston, MA: Logan International"
+"BOW","Carrier"
+"B",82
+"Bozeman, MT: Bozeman Yellowstone International"
+"BZO","Carrier"
+"B",2
+"Buffalo, NY: Buffalo Niagara International"
+"BUG","Carrier"
+"B",8
+"Burbank, CA: Bob Hope"
+"BUS","Carrier"
+"B",16
+"Charleston, SC: Charleston AFB/International"
+"CHT","Carrier"
+"B",5
+"Charlotte, NC: Charlotte Douglas International"
+"CLU","Carrier"
+"B",10
+"Charlottesville, VA: Charlottesville Albemarle"
+"CHP","National Air System"
+"D",1
+"Cincinnati, OH: Cincinnati/Northern Kentucky International"
+"CVJ","Carrier"
+"B",10
+"Cordova, AK: Merle K Mudhole Smith"
+"CDW","Carrier"
+"B",2
+"Dallas/Fort Worth, TX: Dallas/Fort Worth International"
+"DGB","Carrier"
+"B",31
+"Dickinson, ND: Dickinson - Theodore Roosevelt Regional"
+"DIL","National Air System"
+"D",1
+"Duluth, MN: Duluth International"
+"DLI","Carrier"
+"B",1
+"El Paso, TX: El Paso International"
+"ELQ","National Air System"
+"D",1
+"Eugene, OR: Mahlon Sweet Field"
+"EUN","Carrier"
+"B",1
+"Fairbanks, AK: Fairbanks International"
+"FAJ","Carrier"
+"B",2
+"Fargo, ND: Hector International"
+"FAT","Carrier"
+"B",1
+"Fort Lauderdale, FL: Fort Lauderdale-Hollywood International"
+"FLN","Carrier"
+"B",17
+"Fort Myers, FL: Southwest Florida International"
+"RTA","Carrier"
+"B",13
+"Grand Rapids, MI: Gerald R. Ford International"
+"GRS","Carrier"
+"B",1
+"Greer, SC: Greenville-Spartanburg International"
+"GST","National Air System"
+"D",2
+"Greer, SC: Greenville-Spartanburg International"
+"GST","Carrier"
+"B",2
+"Harlingen/San Benito, TX: Valley International"
+"HRO","Carrier"
+"B",1
+"Harlingen/San Benito, TX: Valley International"
+"HRO","National Air System"
+"D",1
+"Honolulu, HI: Daniel K Inouye International"
+"HNM","Carrier"
+"B",40
+"Houston, TX: George Bush Intercontinental/Houston"
+"IAM","Carrier"
+"B",10
+"Houston, TX: William P Hobby"
+"HOV","Carrier"
+"B",21
+"Houston, TX: William P Hobby"
+"HOV","National Air System"
+"D",21
+"Idaho Falls, ID: Idaho Falls Regional"
+"IDI","National Air System"
+"D",1
+"Jackson, WY: Jackson Hole"
+"JAF","Carrier"
+"B",3
+"Jacksonville, FL: Jacksonville International"
+"JBC","Carrier"
+"B",4
+"Juneau, AK: Juneau International"
+"JO1","Carrier"
+"B",7
+"Kahului, HI: Kahului Airport"
+"OGN","Carrier"
+"B",29
+"Key West, FL: Key West International"
+"EZE","National Air System"
+"D",1
+"Kona, HI: Ellison Onizuka Kona International at Keahole"
+"KOE","Carrier"
+"B",11
+"Las Vegas, NV: McCarran International"
+"LAU","Carrier"
+"B",59
+"Mason City, IA: Mason City Municipal"
+"MCY","National Air System"
+"D",3
+"Midland/Odessa, TX: Midland International Air and Space Port"
+"MAG","Carrier"
+"B",1
+"Milwaukee, WI: General Mitchell International"
+"MKG","Carrier"
+"B",4
+"Minneapolis, MN: Minneapolis-St Paul International"
+"MSQ","Carrier"
+"B",16
+"Montgomery, AL: Montgomery Regional"
+"MGN","National Air System"
+"D",1
+"Montrose/Delta, CO: Montrose Regional"
+"MTL","National Air System"
+"D",2
+"Myrtle Beach, SC: Myrtle Beach International"
+"MYT","Carrier"
+"B",1
+"Myrtle Beach, SC: Myrtle Beach International"
+"MYT","National Air System"
+"D",1
+"Nashville, TN: Nashville International"
+"BNB","Carrier"
+"B",22
+"New Orleans, LA: Louis Armstrong New Orleans International"
+"MSZ","Carrier"
+"B",16
+"New York, NY: LaGuardia"
+"LGB","Carrier"
+"B",99
+"Newark, NJ: Newark Liberty International"
+"EXI","Carrier"
+"B",24
+"Newburgh/Poughkeepsie, NY: New York Stewart International"
+"SWI","Carrier"
+"B",1
+"Norfolk, VA: Norfolk International"
+"ORG","Carrier"
+"B",4
+"Oklahoma City, OK: Will Rogers World"
+"OKD","Carrier"
+"B",2
+"Omaha, NE: Eppley Airfield"
+"OMB","Carrier"
+"B",8
+"Ontario, CA: Ontario International"
+"ONX","Carrier"
+"B",12
+"Palm Springs, CA: Palm Springs International"
+"PSQ","Carrier"
+"B",6
+"Pasco/Kennewick/Richland, WA: Tri Cities"
+"PSD","Carrier"
+"B",1
+"Petersburg, AK: Petersburg James A Johnson"
+"PSI","Carrier"
+"B",1
+"Phoenix, AZ: Phoenix Sky Harbor International"
+"PIA","Carrier"
+"B",24
+"Raleigh/Durham, NC: Raleigh-Durham International"
+"RDV","Carrier"
+"B",15
+"Richmond, VA: Richmond International"
+"RID","Carrier"
+"B",6
+"Rochester, NY: Greater Rochester International"
+"ROG","Carrier"
+"B",5
+"Sacramento, CA: Sacramento International"
+"SMI","Carrier"
+"B",8
+"San Antonio, TX: San Antonio International"
+"SAU","Carrier"
+"B",12
+"San Diego, CA: San Diego International"
+"SAO","Carrier"
+"B",24
+"San Francisco, CA: San Francisco International"
+"SFP","Carrier"
+"B",47
+"San Jose, CA: Norman Y. Mineta San Jose International"
+"SJD","Carrier"
+"B",13
+"San Juan, PR: Luis Munoz Marin International"
+"SJV","Carrier"
+"B",2
+"Santa Barbara, CA: Santa Barbara Municipal"
+"SBC","Carrier"
+"B",3
+"Savannah, GA: Savannah/Hilton Head International"
+"SAW","Carrier"
+"B",3
+"Scottsbluff, NE: Western Neb. Regional/William B. Heilig Field"
+"BFG","National Air System"
+"D",2
+"Seattle, WA: Seattle/Tacoma International"
+"SEB","Carrier"
+"B",132
+"Sioux Falls, SD: Joe Foss Field"
+"FSI","Carrier"
+"B",1
+"Springfield, MO: Springfield-Branson National"
+"SGG","Carrier"
+"B",2
+"St. Louis, MO: St Louis Lambert International"
+"STM","Carrier"
+"B",12
+"Syracuse, NY: Syracuse Hancock International"
+"SYT","Carrier"
+"B",3
+"Tucson, AZ: Tucson International"
+"TUT","Carrier"
+"B",2
+"Tulsa, OK: Tulsa International"
+"TUM","Carrier"
+"B",2
+"Washington, DC: Washington Dulles International"
+"IAG","Carrier"
+"B",8
+"White Plains, NY: Westchester County"
+"HPT","Carrier"
+"B",5
+"Wrangell, AK: Wrangell Airport"
+"WRI","Carrier"
+"B",2
+"Yakutat, AK: Yakutat Airport"
+"YAM","Carrier"
+"B",4

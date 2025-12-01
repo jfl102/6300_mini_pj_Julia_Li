@@ -1,0 +1,25 @@
+airline_name,airport_name,avg_delay
+"Alaska Airlines Inc.: AS"
+"19931","Wrangell, AK: Wrangell Airport"
+"WRI",28.696428571428573
+"Delta Air Lines Inc.: DL"
+"19791","Montrose/Delta, CO: Montrose Regional"
+"MTL",72.11538461538461
+"Endeavor Air Inc.: 9E"
+"20364","Montgomery, AL: Montgomery Regional"
+"MGN",40.95652173913044
+"Envoy Air: MQ"
+"20399","White Plains, NY: Westchester County"
+"HPT",33.401785714285715
+"Frontier Airlines Inc.: F9"
+"20437","Milwaukee, WI: General Mitchell International"
+"MKG",62.738461538461536
+"Republic Airline: YX"
+"20453","Wichita, KS: Wichita Dwight D Eisenhower National"
+"ICY",24.333333333333332
+"Southwest Airlines Co.: WN"
+"19394","Eugene, OR: Mahlon Sweet Field"
+"EUN",16.44736842105263
+"Spirit Air Lines: NK"
+"20417","San Antonio, TX: San Antonio International"
+"SAU",38.867924528301884
